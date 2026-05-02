@@ -67,3 +67,10 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Decisão:** `architecture.md` deixa de ser “stub”: tabela de módulos com links para `__init__.py` e `download.py`, dependências (yt-dlp, FFmpeg), **flowchart TB** por ficheiro/função, **sequenceDiagram** com ramos URL vazio / sucesso / `RuntimeError`, tabela de códigos de saída + nota sobre `--help`/`--version`.
 - **Alternativas consideradas:** Um único diagrama (optou-se por fluxo + sequência para leitura diferente).
 - **Impacto:** Onboarding e revisões técnicas podem usar só este ficheiro como mapa do MVP.
+
+### 2026-05-02 — DOC-01 (docstrings estilo Google)
+
+- **Contexto / prompt (resumo):** Implementar DOC-01 do backlog.
+- **Decisão:** Docstrings no **padrão Google** em ``__init__.py`` e ``download.py``: resumo no módulo; ``Args`` / ``Returns`` / ``Raises`` / ``Note`` nas funções públicas e helpers usados pela CLI; sem diretivas Sphinx (``:func:``, etc.) para manter o texto legível fora do Sphinx.
+- **Alternativas consideradas:** Estilo **NumPy** (mais verboso); **Sphinx** só em docs separados (adiado).
+- **Impacto:** Contrato e códigos de saída documentados no próprio código; prepara T-02+ com asserções mais claras.
