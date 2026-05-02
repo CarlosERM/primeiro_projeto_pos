@@ -17,6 +17,7 @@ Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL d
 cd /caminho/para/posgrad
 uv sync
 uv run yt-audio-dl --help
+uv run yt-audio-dl --version
 ```
 
 Exemplo com diretório de saída explícito:
@@ -28,6 +29,16 @@ uv run --project /caminho/para/posgrad yt-audio-dl -o ~/Music "https://www.youtu
 Se omitires `-o`, o arquivo fica no diretório em que o comando corre (`cwd`).
 
 Com o ambiente já criado, podes também ativar `.venv` e chamar `yt-audio-dl` no `PATH` do venv.
+
+## Códigos de saída
+
+| Código | Significado |
+|--------|-------------|
+| 0 | Sucesso |
+| 1 | Falha de download, yt-dlp ou outro erro de execução |
+| 2 | URL vazio (após remover espaços nas pontas) |
+
+Detalhes também aparecem no final de `yt-audio-dl --help`.
 
 ## FFmpeg
 

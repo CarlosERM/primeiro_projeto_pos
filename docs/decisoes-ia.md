@@ -53,3 +53,10 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Decisão:** Flags **`-o` / `--output`** com `type=Path`, **`default=Path.cwd()`** (avaliado ao construir o parser em cada execução de `main`), `metavar="DIR"`, texto de ajuda em português; `download_best_audio(url, args.output)`.
 - **Alternativas consideradas:** `default=None` e resolver em `main` (equivalente; mantém-se `default=Path.cwd()` por simplicidade).
 - **Impacto:** Destino explícito sem depender de `cd`; README e `architecture.md` atualizados.
+
+### 2026-05-02 — C-04 (`--version`, erros, códigos de saída)
+
+- **Contexto / prompt (resumo):** Implementar C-04 do backlog.
+- **Decisão:** **`--version`** com `importlib.metadata.version("yt-audio-dl")` e fallback `0.0.0+unknown`. **`_exit_error(detail, code)`** centraliza prefixo `yt-audio-dl:` em stderr. **`_normalize_error_detail`** remove prefixo `ERROR:` duplicado vindo do yt-dlp. Epilog do `--help` + tabela no README com códigos **0 / 1 / 2** (2 só URL vazio).
+- **Alternativas consideradas:** Duplicar versão literal no código (rejeitado; fonte de verdade = metadata do pacote instalado).
+- **Impacto:** Comportamento de falha documentado e mensagens um pouco mais limpas em stderr.

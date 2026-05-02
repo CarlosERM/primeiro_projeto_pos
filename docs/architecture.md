@@ -17,6 +17,14 @@ flowchart LR
   ytdlp --> fs[Disco]
 ```
 
+## Códigos de saída (`main`)
+
+| Código | Origem |
+|--------|--------|
+| 0 | Download concluído com sucesso |
+| 1 | `RuntimeError` após `download_best_audio` (yt-dlp, I/O, retcode ≠ 0) |
+| 2 | URL vazio após `strip` |
+
 ## Notas
 
-- **FFmpeg** pode ser necessário no sistema para certas combinações de formato / pós-processamento; documentar no README quando o download estiver implementado.
+- **FFmpeg** pode ser necessário no sistema para certas combinações de formato / pós-processamento (ver README).

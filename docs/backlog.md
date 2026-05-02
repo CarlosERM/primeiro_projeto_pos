@@ -14,12 +14,12 @@ Legenda de estado: `planeado` | `em curso` | `feito` | `bloqueado`
 | C-01 | Argumento posicional: URL; validação mínima (não vazio) | feito |
 | C-02 | Integração mínima `YoutubeDL`: download áudio “best” para diretório configurável | feito |
 | C-03 | Opção `-o` / `--output` para diretório de saída + default documentado | feito |
-| C-04 | `--version` + mensagens de erro em stderr + código de saída ≠ 0 em falha | planejado |
+| C-04 | `--version` + mensagens de erro em stderr + código de saída ≠ 0 em falha | feito |
 | A-01 | Atualizar `architecture.md` com diagrama alinhado ao código real | planejado |
 
 ## Próxima fatia sugerida
 
-**C-04** — `--version` + revisão de mensagens de erro em stderr e códigos de saída.
+**A-01** — Revisão final de `architecture.md` (diagramas Mermaid alinhados ao código e aos códigos de saída, se fizer sentido).
 
 ---
 
