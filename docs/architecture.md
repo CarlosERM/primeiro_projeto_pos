@@ -4,7 +4,7 @@ Este documento **cresce** por iteração. Quando existir código (`src/`, entryp
 
 ## Visão atual
 
-Pacote **`yt_audio_dl`** (comando `yt-audio-dl`): `argparse` em `src/yt_audio_dl/__init__.py` (`main`). Dependência **yt-dlp** declarada em `pyproject.toml`; integração `YoutubeDL` entra em **C-02**.
+Pacote **`yt_audio_dl`** (comando `yt-audio-dl`): `argparse` e `main` em `__init__.py`; download em **`download.py`** com `yt_dlp.YoutubeDL` (`format` `bestaudio/best`, `noplaylist`, `outtmpl` com título e id). Diretório de saída: **`cwd`** até **C-03** (`-o`).
 
 ## Diagrama (Mermaid)
 
@@ -12,7 +12,8 @@ Pacote **`yt_audio_dl`** (comando `yt-audio-dl`): `argparse` em `src/yt_audio_dl
 flowchart LR
   user[Utilizador] --> cli[yt_audio_dl_main]
   cli --> argparse[argparse]
-  argparse --> ytdlp[yt_dlp_previsto]
+  cli --> dl[download_best_audio]
+  dl --> ytdlp[YoutubeDL]
   ytdlp --> fs[Disco]
 ```
 

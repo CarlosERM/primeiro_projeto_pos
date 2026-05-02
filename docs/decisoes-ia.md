@@ -38,4 +38,11 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Contexto / prompt (resumo):** Implementar C-01 do backlog.
 - **Decisão:** Argumento posicional obrigatório `url`; após `parse_args()`, rejeitar `url` só com espaços ou vazio com mensagem em **stderr** e código **2**. Em C-02, usar `args.url.strip()` ao chamar `yt-dlp`.
 - **Alternativas consideradas:** `nargs="?"` com mensagem customizada quando falta URL (mantém-se o erro padrão do `argparse` em inglês para URL em falta).
-- **Impacto:** `yt-audio-dl "<url>"` termina com 0 sem download até C-02.
+- **Impacto:** URL obrigatório e validado antes de qualquer download (C-02).
+
+### 2026-05-02 — C-02 (`YoutubeDL`, melhor áudio)
+
+- **Contexto / prompt (resumo):** Implementar C-02 do backlog.
+- **Decisão:** Módulo **`download.py`** com `download_best_audio(url, out_dir)` usando `YoutubeDL` com `format` **`bestaudio/best`**, **`noplaylist`**, **`outtmpl`** `%(title)s [%(id)s].%(ext)s` em `out_dir`; `main` chama com **`Path.cwd()`** até C-03. Erros do yt-dlp viram **`RuntimeError`** e saída **1** com prefixo `yt-audio-dl:` em stderr.
+- **Alternativas consideradas:** `ba/b` em vez de `bestaudio/best` (equivalente na prática; mantém-se o estilo da documentação yt-dlp); pós-processar sempre para MP3 (exige FFmpeg — adiado).
+- **Impacto:** Download funcional onde SSL/certificados do Python estiverem corretos; nome de ficheiro legível e estável com id do vídeo.
