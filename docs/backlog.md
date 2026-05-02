@@ -8,18 +8,18 @@ Legenda de estado: `planeado` | `em curso` | `feito` | `bloqueado`
 |----|---------|--------|
 | G-01 | Repositório Git na raiz + `.gitignore` (Python/uv) + commit inicial | feito |
 | D-01 | Pasta `docs/` + este ficheiro + `mvp.md` + `README.md` (docs) + template `decisoes-ia.md` + stub `architecture.md` | feito |
-| D-02 | README na raiz do repo: como instalar com uv, link para `docs/README.md`, nota FFmpeg e ToS (mínimo) | planejado |
+| D-02 | README na raiz do repo: como instalar com uv, link para `docs/README.md`, nota FFmpeg e ToS (mínimo) | feito |
 | U-01 | `uv init --package` (ou equivalente), `requires-python >=3.10`, `uv add yt-dlp`, `uv.lock` versionado | planejado |
 | U-02 | Entrypoint CLI instalável; comando responde a `--help` (texto útil, mesmo sem download) | planejado |
 | C-01 | Argumento posicional: URL; validação mínima (não vazio) | planejado |
 | C-02 | Integração mínima `YoutubeDL`: download áudio “best” para directório configurável | planejado |
 | C-03 | Opção `-o` / `--output` para directório de saída + default documentado | planejado |
 | C-04 | `--version` + mensagens de erro em stderr + código de saída ≠ 0 em falha | planejado |
-| A-01 | Actualizar `architecture.md` com diagrama alinhado ao código real | planejado |
+| A-01 | Atualizar `architecture.md` com diagrama alinhado ao código real | planejado |
 
 ## Próxima fatia sugerida
 
-**D-02** — README na raiz (quando quiseres fechar o loop de “descobrir o projecto” sem ainda ter o CLI).
+**U-01** — `uv init --package`, `requires-python >=3.10`, `uv add yt-dlp`, `uv.lock` no repositório.
 
 ---
 
