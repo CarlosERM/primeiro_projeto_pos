@@ -1,0 +1,12 @@
+# Documentação do projeto
+
+Índice dos artefatos de planejamento e decisão.
+
+| Documento | Conteúdo |
+|-----------|-----------|
+| [mvp.md](mvp.md) | Escopo explícito do MVP (dentro / fora). |
+| [backlog.md](backlog.md) | Iterações pequenas: o que fazer a seguir e estado. |
+| [decisoes-ia.md](decisoes-ia.md) | Registo de prompts e decisões técnicas com apoio de IA. |
+| [architecture.md](architecture.md) | Visão técnica e diagramas Mermaid (evolui por iteração). |
+
+**Fluxo sugerido:** consultar o [backlog](backlog.md) → executar só a fatia marcada como próxima → atualizar estado no backlog → registrar decisões relevantes em [decisoes-ia.md](decisoes-ia.md).
