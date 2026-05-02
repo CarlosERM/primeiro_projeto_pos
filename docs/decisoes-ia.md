@@ -43,6 +43,13 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 ### 2026-05-02 — C-02 (`YoutubeDL`, melhor áudio)
 
 - **Contexto / prompt (resumo):** Implementar C-02 do backlog.
-- **Decisão:** Módulo **`download.py`** com `download_best_audio(url, out_dir)` usando `YoutubeDL` com `format` **`bestaudio/best`**, **`noplaylist`**, **`outtmpl`** `%(title)s [%(id)s].%(ext)s` em `out_dir`; `main` chama com **`Path.cwd()`** até C-03. Erros do yt-dlp viram **`RuntimeError`** e saída **1** com prefixo `yt-audio-dl:` em stderr.
+- **Decisão:** Módulo **`download.py`** com `download_best_audio(url, out_dir)` usando `YoutubeDL` com `format` **`bestaudio/best`**, **`noplaylist`**, **`outtmpl`** `%(title)s [%(id)s].%(ext)s` em `out_dir`; em C-02 `main` usava **`Path.cwd()`** como destino (substituído por **`args.output`** em C-03). Erros do yt-dlp viram **`RuntimeError`** e saída **1** com prefixo `yt-audio-dl:` em stderr.
 - **Alternativas consideradas:** `ba/b` em vez de `bestaudio/best` (equivalente na prática; mantém-se o estilo da documentação yt-dlp); pós-processar sempre para MP3 (exige FFmpeg — adiado).
 - **Impacto:** Download funcional onde SSL/certificados do Python estiverem corretos; nome de ficheiro legível e estável com id do vídeo.
+
+### 2026-05-02 — C-03 (`-o` / `--output`)
+
+- **Contexto / prompt (resumo):** Implementar C-03 do backlog.
+- **Decisão:** Flags **`-o` / `--output`** com `type=Path`, **`default=Path.cwd()`** (avaliado ao construir o parser em cada execução de `main`), `metavar="DIR"`, texto de ajuda em português; `download_best_audio(url, args.output)`.
+- **Alternativas consideradas:** `default=None` e resolver em `main` (equivalente; mantém-se `default=Path.cwd()` por simplicidade).
+- **Impacto:** Destino explícito sem depender de `cd`; README e `architecture.md` atualizados.

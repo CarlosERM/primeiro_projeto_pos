@@ -13,13 +13,13 @@ Legenda de estado: `planeado` | `em curso` | `feito` | `bloqueado`
 | U-02 | Entrypoint CLI instalável; comando responde a `--help` (texto útil, mesmo sem download) | feito |
 | C-01 | Argumento posicional: URL; validação mínima (não vazio) | feito |
 | C-02 | Integração mínima `YoutubeDL`: download áudio “best” para diretório configurável | feito |
-| C-03 | Opção `-o` / `--output` para directório de saída + default documentado | planejado |
+| C-03 | Opção `-o` / `--output` para diretório de saída + default documentado | feito |
 | C-04 | `--version` + mensagens de erro em stderr + código de saída ≠ 0 em falha | planejado |
 | A-01 | Atualizar `architecture.md` com diagrama alinhado ao código real | planejado |
 
 ## Próxima fatia sugerida
 
-**C-03** — Opção `-o` / `--output` para diretório de saída + default documentado.
+**C-04** — `--version` + revisão de mensagens de erro em stderr e códigos de saída.
 
 ---
 

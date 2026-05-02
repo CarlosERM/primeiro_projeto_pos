@@ -4,7 +4,7 @@ Este documento **cresce** por iteração. Quando existir código (`src/`, entryp
 
 ## Visão atual
 
-Pacote **`yt_audio_dl`** (comando `yt-audio-dl`): `argparse` e `main` em `__init__.py`; download em **`download.py`** com `yt_dlp.YoutubeDL` (`format` `bestaudio/best`, `noplaylist`, `outtmpl` com título e id). Diretório de saída: **`cwd`** até **C-03** (`-o`).
+Pacote **`yt_audio_dl`** (comando `yt-audio-dl`): `argparse` e `main` em `__init__.py`; download em **`download.py`** com `yt_dlp.YoutubeDL` (`format` `bestaudio/best`, `noplaylist`, `outtmpl` com título e id). Diretório de saída: **`--output` / `-o`** (default: **diretório atual** no momento da execução).
 
 ## Diagrama (Mermaid)
 

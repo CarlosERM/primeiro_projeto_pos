@@ -13,10 +13,18 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="yt-audio-dl",
         description=(
-            "Descarrega o melhor áudio disponível de um vídeo do YouTube "
-            "(arquivos no diretório atual; opção -o em C-03)."
+            "Descarrega o melhor áudio disponível de um vídeo do YouTube. "
+            "Por omissão os arquivos vão para o diretório atual; usa -o para outro destino."
         ),
         epilog="Documentação no repositório: docs/README.md",
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=Path.cwd(),
+        metavar="DIR",
+        help="Diretório de saída (por omissão: diretório atual de trabalho).",
     )
     parser.add_argument(
         "url",
@@ -32,7 +40,7 @@ def main() -> None:
         raise SystemExit(2)
     url = args.url.strip()
     try:
-        download_best_audio(url, Path.cwd())
+        download_best_audio(url, args.output)
     except RuntimeError as e:
         print(f"yt-audio-dl: {e}", file=sys.stderr)
         raise SystemExit(1) from e

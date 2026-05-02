@@ -1,6 +1,6 @@
 # posgrad — áudio de vídeos YouTube (CLI)
 
-Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL do YouTube, com dependências geridas por **[uv](https://docs.astral.sh/uv/)** e motor **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**. O comando **`yt-audio-dl`** grava no **diretório atual** (opção `-o` em [C-03](docs/backlog.md)).
+Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL do YouTube, com dependências geridas por **[uv](https://docs.astral.sh/uv/)** e motor **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**. O comando **`yt-audio-dl`** grava no **diretório atual**, salvo se passares **`-o` / `--output DIR`** (ver `--help`).
 
 ## Documentação
 
@@ -19,11 +19,13 @@ uv sync
 uv run yt-audio-dl --help
 ```
 
-Para descarregar o melhor áudio de um vídeo, corre a partir da pasta onde queres guardar o arquivo (ex.: `cd ~/Music`):
+Exemplo com diretório de saída explícito:
 
 ```bash
-uv run --project /caminho/para/posgrad yt-audio-dl "https://www.youtube.com/watch?v=VIDEO_ID"
+uv run --project /caminho/para/posgrad yt-audio-dl -o ~/Music "https://www.youtube.com/watch?v=VIDEO_ID"
 ```
+
+Se omitires `-o`, o arquivo fica no diretório em que o comando corre (`cwd`).
 
 Com o ambiente já criado, podes também ativar `.venv` e chamar `yt-audio-dl` no `PATH` do venv.
 
