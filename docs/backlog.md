@@ -17,14 +17,14 @@ Legenda de estado: `planeado` | `em curso` | `feito` | `bloqueado`
 | C-04 | `--version` + mensagens de erro em stderr + código de saída ≠ 0 em falha | feito |
 | A-01 | Atualizar `architecture.md` com diagrama alinhado ao código real | feito |
 | DOC-01 | Docstrings no padrão **Google** em `src/yt_audio_dl/__init__.py` e `download.py` (módulo, funções; `Args` / `Returns` / `Raises` onde aplicável) | feito |
-| T-01 | `uv add --dev pytest`; pasta `tests/` (ex. `conftest.py` mínimo); `uv run pytest` a passar (smoke ou 1 teste trivial) | planejado |
+| T-01 | `uv add --dev pytest`; pasta `tests/` (ex. `conftest.py` mínimo); `uv run pytest` a passar (smoke ou 1 teste trivial) | feito |
 | T-02 | Testes unitários: `_normalize_error_detail`, `_package_version` (com mocks) | planejado |
 | T-03 | Testes CLI: `--help` / `--version` (0); URL vazio → 2 + stderr; URL válido com `YoutubeDL` mockado → 0 | planejado |
 | T-04 | Testes `download_best_audio` com `YoutubeDL` mockado: sucesso (`retcode` 0); erros (`DownloadError`, exceção, `retcode` ≠ 0) → `RuntimeError` | planejado |
 
 ## Próxima fatia sugerida
 
-**T-01** — `uv add --dev pytest`, pasta `tests/`, `uv run pytest` a passar. Outras ideias (playlists, CI, etc.) continuam a entrar como novas linhas ou em [mvp.md](mvp.md).
+**T-02** — Testes unitários de `_normalize_error_detail` e `_package_version` (com mocks). Outras ideias (playlists, CI, etc.) continuam a entrar como novas linhas ou em [mvp.md](mvp.md).
 
 ---
 

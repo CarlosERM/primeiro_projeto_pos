@@ -40,6 +40,16 @@ Com o ambiente já criado, podes também ativar `.venv` e chamar `yt-audio-dl` n
 
 Detalhes também aparecem no final de `yt-audio-dl --help`.
 
+## Testes
+
+Com dependências de desenvolvimento (inclui **pytest** via grupo `dev`):
+
+```bash
+cd /caminho/para/posgrad
+uv sync
+uv run pytest
+```
+
 ## FFmpeg
 
 Para alguns formatos ou pós-processamento de áudio, o **FFmpeg** pode ser necessário no sistema (`ffmpeg` no `PATH`). Se um download falhar com erro relacionado com merge ou conversão, instala o FFmpeg (por exemplo via gestor de pacotes do SO) e tenta de novo.

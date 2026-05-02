@@ -74,3 +74,10 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Decisão:** Docstrings no **padrão Google** em ``__init__.py`` e ``download.py``: resumo no módulo; ``Args`` / ``Returns`` / ``Raises`` / ``Note`` nas funções públicas e helpers usados pela CLI; sem diretivas Sphinx (``:func:``, etc.) para manter o texto legível fora do Sphinx.
 - **Alternativas consideradas:** Estilo **NumPy** (mais verboso); **Sphinx** só em docs separados (adiado).
 - **Impacto:** Contrato e códigos de saída documentados no próprio código; prepara T-02+ com asserções mais claras.
+
+### 2026-05-02 — T-01 (pytest + pasta `tests/`)
+
+- **Contexto / prompt (resumo):** Implementar T-01 do backlog.
+- **Decisão:** ``uv add --dev pytest`` no grupo **``dev``**; ``[tool.pytest.ini_options]`` com ``testpaths = [\"tests\"]``; ``tests/conftest.py`` mínimo; ``tests/test_smoke.py`` com import do pacote e ``main`` callable; ``uv run pytest`` no CI local.
+- **Alternativas consideradas:** ``unittest`` apenas (rejeitado; pytest alinha com T-02+ e ecossistema comum).
+- **Impacto:** README com secção **Testes**; lockfile inclui pytest e dependências transitivas.
