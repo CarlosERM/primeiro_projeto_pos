@@ -32,3 +32,10 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Decisão:** `uv init --package` com nome **`yt-audio-dl`**, pacote importável `yt_audio_dl`, `requires-python >=3.10`, dependência **`yt-dlp`** (lock em `uv.lock`). `main()` com `argparse` e texto de ajuda útil; download e URL ficam para **C-01/C-02**.
 - **Alternativas consideradas:** Fazer só U-01 e deixar `main` a imprimir “Hello” até U-02 (rejeitado para evitar CLI vazia). Typer/Click (mantém-se argparse).
 - **Impacto:** `uv sync` + `uv run yt-audio-dl --help` funcionam; README e `architecture.md` alinhados ao estado atual do código.
+
+### 2026-05-02 — C-01 (argumento URL + não vazio)
+
+- **Contexto / prompt (resumo):** Implementar C-01 do backlog.
+- **Decisão:** Argumento posicional obrigatório `url`; após `parse_args()`, rejeitar `url` só com espaços ou vazio com mensagem em **stderr** e código **2**. Em C-02, usar `args.url.strip()` ao chamar `yt-dlp`.
+- **Alternativas consideradas:** `nargs="?"` com mensagem customizada quando falta URL (mantém-se o erro padrão do `argparse` em inglês para URL em falta).
+- **Impacto:** `yt-audio-dl "<url>"` termina com 0 sem download até C-02.
