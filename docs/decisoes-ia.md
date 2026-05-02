@@ -102,3 +102,10 @@ Copia o bloco abaixo para o fim do arquivo e preenche.
 - **Decisão:** ``download_audio_from_url(url, out_dir)`` em ``download.py`` (``strip``, ``ValueError`` se vazio, depois ``download_best_audio``); ``main`` chama essa função (código 2 em ``ValueError``). Módulo ``gradio_app.py``: URL, diretório de saída, Markdown com sucesso/erro, versão via ``_package_version``; ``launch()`` importa ``gradio`` de forma tardia, verifica ``gr.Blocks`` e mensagens de erro claras se faltar UI ou houver pacote incompatível; ``demo.launch``. Script ``yt-audio-dl-ui`` em ``[project.scripts]``. Testes: ``test_main_cli`` / ``test_helpers`` ajustados; ``test_gradio_app.py`` com ``pytest.importorskip("gradio")``.
 - **Alternativas consideradas:** Duplicar validação só na UI (rejeitado — partilha com a CLI).
 - **Impacto:** ``uv sync --group ui`` + ``uv run yt-audio-dl-ui``; documentação e backlog **feito** para UI-01..UI-04.
+
+### 2026-05-02 — Versão 1.0.0 do pacote
+
+- **Contexto / prompt (resumo):** Subir a versão do programa para **1.0.0**, registar e commitar.
+- **Decisão:** ``version = "1.0.0"`` em ``pyproject.toml``; ``uv lock`` para alinhar ``uv.lock`` (metadados do pacote editável ``yt-audio-dl``); exemplo na docstring de ``_package_version`` em ``__init__.py``; linha **V-01** no [backlog.md](backlog.md) como **feito**.
+- **Alternativas consideradas:** Manter **0.1.0** até haver tag/release formal (rejeitado neste pedido).
+- **Impacto:** ``yt-audio-dl --version`` e metadados do pacote reportam **1.0.0** após ``uv sync`` / reinstalação.

@@ -29,7 +29,7 @@ def _package_version() -> str:
     """Devolve a versão instalada do pacote ``yt-audio-dl``.
 
     Returns:
-        Versão semântica lida dos metadados do pacote (por exemplo ``0.1.0``).
+        Versão semântica lida dos metadados do pacote (por exemplo ``1.0.0``).
 
     Note:
         Se o pacote não estiver instalado nos metadados (por exemplo execução

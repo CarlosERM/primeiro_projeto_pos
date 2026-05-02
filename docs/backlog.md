@@ -25,10 +25,11 @@ Legenda de estado: `planejado` | `em curso` | `feito` | `bloqueado`
 | UI-02 | Refatoração mínima se necessário: função partilhada (ex. validar URL + chamar download) usada por `main` e pela UI, sem duplicar lógica | feito |
 | UI-03 | Entrypoint **`yt-audio-dl-ui`** (ou nome acordado) em `[project.scripts]`; README: `uv sync --group ui`, `uv run …`, notas ToS/FFmpeg | feito |
 | UI-04 | (Opcional) smoke test ou nota de teste manual; atualizar `docs/architecture.md` com caixa Gradio | feito |
+| V-01 | Versão do pacote **1.0.0** em `[project] version` (`pyproject.toml`) + `uv.lock`; docstring de exemplo em `_package_version`; registo em [decisoes-ia.md](decisoes-ia.md) | feito |
 
 ## Próxima fatia sugerida
 
-Iterações novas conforme necessidade (ex.: CI, playlists, melhorias na UI). O núcleo **CLI + UI opcional Gradio** está coberto por **C-*** e **UI-*** concluídos.
+Iterações novas conforme necessidade (ex.: CI, playlists, melhorias na UI). **V-01** concluído — release **1.0.0**. O núcleo **CLI + UI opcional Gradio** está coberto por **C-*** e **UI-*** concluídos.
 
 ---
 

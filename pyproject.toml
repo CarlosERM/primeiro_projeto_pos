@@ -1,6 +1,6 @@
 [project]
 name = "yt-audio-dl"
-version = "0.1.0"
+version = "1.0.0"
 description = "CLI para descarregar áudio de vídeos do YouTube (yt-dlp)."
 readme = "README.md"
 authors = [
