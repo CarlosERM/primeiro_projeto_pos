@@ -20,7 +20,7 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-from yt_audio_dl.download import download_best_audio
+from yt_audio_dl.download import download_audio_from_url
 
 _PACKAGE_NAME = "yt-audio-dl"
 
@@ -121,9 +121,9 @@ def main() -> None:
 
         1. Faz parse dos argumentos (inclui ``--help`` / ``--version``, que
            terminam dentro do ``argparse``).
-        2. Se ``url`` for vazio após ``strip``, termina com código ``2``.
-        3. Chama ``download_best_audio``; em caso de ``RuntimeError``,
-           normaliza a mensagem e termina com código ``1``.
+        2. Chama ``download_audio_from_url`` (valida ``strip`` do URL).
+        3. ``ValueError`` (URL vazio) → código ``2``; ``RuntimeError`` →
+           mensagem normalizada e código ``1``.
 
     Raises:
         SystemExit: Código ``2`` (URL vazio), ``1`` (falha de download ou
@@ -135,10 +135,9 @@ def main() -> None:
         download propagam-se sem serem convertidos em ``RuntimeError``.
     """
     args = _build_parser().parse_args()
-    if not args.url.strip():
-        _exit_error("URL não pode ser vazio.", code=2)
-    url = args.url.strip()
     try:
-        download_best_audio(url, args.output)
+        download_audio_from_url(args.url, args.output)
+    except ValueError as e:
+        _exit_error(str(e), code=2)
     except RuntimeError as e:
         _exit_error(_normalize_error_detail(str(e)), code=1)

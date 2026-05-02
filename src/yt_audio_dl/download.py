@@ -54,3 +54,25 @@ def download_best_audio(url: str, out_dir: Path) -> None:
         raise RuntimeError(str(e)) from e
     if retcode != 0:
         raise RuntimeError(f"download falhou (código {retcode})")
+
+
+def download_audio_from_url(url: str, out_dir: Path) -> None:
+    """Valida o URL (não vazio após ``strip``) e descarrega o melhor áudio.
+
+    Função partilhada pela CLI e pela interface Gradio (UI).
+
+    Args:
+        url: URL bruto; espaços nas pontas são removidos antes da validação.
+        out_dir: Diretório de destino (equivalente à opção ``-o`` da CLI).
+
+    Raises:
+        ValueError: Se, após ``strip``, o URL for vazio.
+        RuntimeError: Propagado de ``download_best_audio`` em falhas do yt-dlp
+            ou código de retorno não zero.
+        KeyboardInterrupt: Propagado a partir de ``download_best_audio``.
+        BrokenPipeError: Propagado a partir de ``download_best_audio``.
+    """
+    cleaned = (url or "").strip()
+    if not cleaned:
+        raise ValueError("URL não pode ser vazio.")
+    download_best_audio(cleaned, out_dir)

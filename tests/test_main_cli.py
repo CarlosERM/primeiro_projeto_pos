@@ -51,7 +51,7 @@ def test_main_success_calls_download(
         ["yt-audio-dl", "-o", str(out), "https://example.com/watch?v=abc"],
     )
     mock_dl = MagicMock()
-    with patch.object(yt_audio_dl, "download_best_audio", mock_dl):
+    with patch.object(yt_audio_dl, "download_audio_from_url", mock_dl):
         yt_audio_dl.main()
     assert mock_dl.call_count == 1
     call_url, call_out = mock_dl.call_args[0]
@@ -72,7 +72,7 @@ def test_main_download_runtime_error_exits_1(
     def boom(_url: str, _out: Path) -> None:
         raise RuntimeError("ERROR: simulated yt-dlp failure")
 
-    with patch.object(yt_audio_dl, "download_best_audio", side_effect=boom):
+    with patch.object(yt_audio_dl, "download_audio_from_url", side_effect=boom):
         with pytest.raises(SystemExit) as exc:
             yt_audio_dl.main()
     assert exc.value.code == 1
