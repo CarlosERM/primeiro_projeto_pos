@@ -85,13 +85,20 @@ Copia o bloco abaixo para o fim do arquivo e preenche.
 ### 2026-05-02 — T-02 a T-04 (bateria de testes sem rede)
 
 - **Contexto / prompt (resumo):** Pedido para testes unitários que verifiquem caminhos certo e erro.
-- **Decisão:** Arquivos ``tests/test_helpers.py`` (``_normalize_error_detail``, ``_package_version`` com ``patch``), ``tests/test_main_cli.py`` (``main`` com ``monkeypatch`` de ``sys.argv`` + mock de ``download_best_audio``; ``--help``/``--version``; URL vazio; ``RuntimeError`` → código 1 e stderr normalizado), ``tests/test_download.py`` (``YoutubeDL`` mockado: sucesso, ``DownloadError``, exceção genérica, ``retcode != 0``, ``KeyboardInterrupt``).
+- **Decisão:** Arquivos ``tests/test_helpers.py`` (``_normalize_error_detail``, ``_package_version`` com ``patch``; ``download_audio_from_url`` com mock de ``download_best_audio``), ``tests/test_main_cli.py`` (``main`` com ``monkeypatch`` de ``sys.argv`` + mock de ``download_audio_from_url``; ``--help``/``--version``; URL vazio; ``RuntimeError`` → código 1 e stderr normalizado), ``tests/test_download.py`` (``YoutubeDL`` mockado: sucesso, ``DownloadError``, exceção genérica, ``retcode != 0``, ``KeyboardInterrupt``).
 - **Alternativas consideradas:** Só subprocesso para CLI (mais lento; mantém-se invocação directa de ``main``).
 - **Impacto:** ``uv run pytest`` cobre lógica principal sem YouTube nem rede.
 
 ### 2026-05-02 — Backlog UI Gradio (só áudio)
 
 - **Contexto / prompt (resumo):** Adicionar ao backlog interface Gradio com paridade às opções da CLI; confirmação de que **só áudio** (não vídeo completo).
-- **Decisão:** Linhas **UI-01** a **UI-04**: dependência **Gradio** (grupo ``ui``), app mínima com URL + diretório de saída + download via ``download_best_audio``, versão visível; refactor partilhado se necessário; entrypoint e docs; [mvp.md](mvp.md) atualizado em **Fora do MVP** com referência ao backlog.
+- **Decisão:** Linhas **UI-01** a **UI-04**: dependência **Gradio** (grupo ``ui``), app mínima com URL + diretório de saída + download partilhado com a CLI (``download_audio_from_url``), versão visível; refactor partilhado se necessário; entrypoint e docs; [mvp.md](mvp.md) atualizado em **Fora do MVP** com referência ao backlog.
 - **Alternativas consideradas:** Streamlit (não escolhido neste registo); download de vídeo completo (rejeitado — mantém-se áudio como a CLI).
-- **Impacto:** Trabalho futuro guiado pelo backlog; CLI permanece o núcleo.
+- **Impacto:** Planeamento no backlog; implementação registada na entrada **«Implementação Gradio (UI-01..UI-04)»** abaixo.
+
+### 2026-05-02 — Implementação Gradio (UI-01..UI-04)
+
+- **Contexto / prompt (resumo):** Implementar a interface Gradio só **áudio**, paridade com a CLI, e registar em `docs/` no mesmo estilo dos exemplos (backlog, decisões, README, arquitetura).
+- **Decisão:** ``download_audio_from_url(url, out_dir)`` em ``download.py`` (``strip``, ``ValueError`` se vazio, depois ``download_best_audio``); ``main`` chama essa função (código 2 em ``ValueError``). Módulo ``gradio_app.py``: URL, diretório de saída, Markdown com sucesso/erro, versão via ``_package_version``; ``launch()`` importa ``gradio`` de forma tardia, verifica ``gr.Blocks`` e mensagens de erro claras se faltar UI ou houver pacote incompatível; ``demo.launch``. Script ``yt-audio-dl-ui`` em ``[project.scripts]``. Testes: ``test_main_cli`` / ``test_helpers`` ajustados; ``test_gradio_app.py`` com ``pytest.importorskip("gradio")``.
+- **Alternativas consideradas:** Duplicar validação só na UI (rejeitado — partilha com a CLI).
+- **Impacto:** ``uv sync --group ui`` + ``uv run yt-audio-dl-ui``; documentação e backlog **feito** para UI-01..UI-04.
