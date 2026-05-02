@@ -8,6 +8,12 @@ Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL d
 
 Índice e planejamento: **[docs/README.md](docs/README.md)** (MVP, backlog, decisões com IA, arquitetura).
 
+## Uso de IA neste projeto
+
+Este repositório foi desenvolvido com **assistência de ferramentas de IA** (por exemplo assistente no editor com modelos de linguagem), em particular para: planeamento e backlog incremental, implementação da CLI e do módulo de download, **pytest** com mocks, docstrings no estilo Google, e revisão de documentação em **`docs/`**.
+
+As decisões técnicas e resumos de prompts mais relevantes estão registados em **[docs/decisoes-ia.md](docs/decisoes-ia.md)**. O **autor humano** mantém a revisão final, o estado do backlog, os commits e a responsabilidade pelo comportamento do software. Sugere-se validar alterações com **`uv run pytest`** e, quando tocar em download real, testar manualmente no teu ambiente (rede, SSL, FFmpeg).
+
 ## Pré-requisitos
 
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)** instalado.
