@@ -14,6 +14,7 @@ dependencies = [
 
 [project.scripts]
 yt-audio-dl = "yt_audio_dl:main"
+yt-audio-dl-ui = "yt_audio_dl.gradio_app:launch"
 
 [build-system]
 requires = ["uv_build>=0.9.26,<0.10.0"]
@@ -22,6 +23,9 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.0.3",
+]
+ui = [
+    "gradio>=6.14.0",
 ]
 
 [tool.pytest.ini_options]
