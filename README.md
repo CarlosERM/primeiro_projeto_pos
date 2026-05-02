@@ -1,6 +1,6 @@
 # posgrad — áudio de vídeos YouTube (CLI)
 
-Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL do YouTube, com dependências geridas por **[uv](https://docs.astral.sh/uv/)** e motor **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**. O pacote e o comando instalável entram nas iterações **U-01** e **U-02** do backlog.
+Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL do YouTube, com dependências geridas por **[uv](https://docs.astral.sh/uv/)** e motor **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**. O comando **`yt-audio-dl`** já está disponível; o URL e o download seguem o [backlog](docs/backlog.md) (C-01 em diante).
 
 ## Documentação
 
@@ -9,19 +9,17 @@ Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL d
 ## Pré-requisitos
 
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)** instalado.
-- **Python 3.10+** (alinhado ao `requires-python` que será definido em **U-01**).
+- **Python 3.10+** (`requires-python` em `pyproject.toml`).
 
-## Instalação e execução (após U-01 / U-02)
-
-Quando existir `pyproject.toml` e o entrypoint da CLI:
+## Instalação e execução
 
 ```bash
 cd /caminho/para/posgrad
 uv sync
-uv run <nome-do-comando> --help
+uv run yt-audio-dl --help
 ```
 
-Até lá, este repositório contém sobretudo documentação em `docs/`.
+Com o ambiente já criado, podes também usar `yt-audio-dl` dentro de `uv run` ou após `uv sync` ativar `.venv` e chamar o script no `PATH` do venv.
 
 ## FFmpeg
 
