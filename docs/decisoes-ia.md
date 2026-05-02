@@ -81,3 +81,10 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Decisão:** ``uv add --dev pytest`` no grupo **``dev``**; ``[tool.pytest.ini_options]`` com ``testpaths = [\"tests\"]``; ``tests/conftest.py`` mínimo; ``tests/test_smoke.py`` com import do pacote e ``main`` callable; ``uv run pytest`` no CI local.
 - **Alternativas consideradas:** ``unittest`` apenas (rejeitado; pytest alinha com T-02+ e ecossistema comum).
 - **Impacto:** README com secção **Testes**; lockfile inclui pytest e dependências transitivas.
+
+### 2026-05-02 — T-02 a T-04 (bateria de testes sem rede)
+
+- **Contexto / prompt (resumo):** Pedido para testes unitários que verifiquem caminhos certo e erro.
+- **Decisão:** Ficheiros ``tests/test_helpers.py`` (``_normalize_error_detail``, ``_package_version`` com ``patch``), ``tests/test_main_cli.py`` (``main`` com ``monkeypatch`` de ``sys.argv`` + mock de ``download_best_audio``; ``--help``/``--version``; URL vazio; ``RuntimeError`` → código 1 e stderr normalizado), ``tests/test_download.py`` (``YoutubeDL`` mockado: sucesso, ``DownloadError``, exceção genérica, ``retcode != 0``, ``KeyboardInterrupt``).
+- **Alternativas consideradas:** Só subprocesso para CLI (mais lento; mantém-se invocação directa de ``main``).
+- **Impacto:** ``uv run pytest`` cobre lógica principal sem YouTube nem rede.
