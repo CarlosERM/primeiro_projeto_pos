@@ -2,12 +2,12 @@
 
 Cada linha é uma fatia fina. Só se implementa o que a linha descreve; depois atualiza-se o **Estado**.
 
-Legenda de estado: `planeado` | `em curso` | `feito` | `bloqueado`
+Legenda de estado: `planejado` | `em curso` | `feito` | `bloqueado`
 
 | ID | Entrega | Estado |
 |----|---------|--------|
 | G-01 | Repositório Git na raiz + `.gitignore` (Python/uv) + commit inicial | feito |
-| D-01 | Pasta `docs/` + este ficheiro + `mvp.md` + `README.md` (docs) + template `decisoes-ia.md` + stub `architecture.md` | feito |
+| D-01 | Pasta `docs/` + este arquivo + `mvp.md` + `README.md` (docs) + template `decisoes-ia.md` + stub `architecture.md` | feito |
 | D-02 | README na raiz do repo: como instalar com uv, link para `docs/README.md`, nota FFmpeg e ToS (mínimo) | feito |
 | U-01 | `uv init --package` (ou equivalente), `requires-python >=3.10`, `uv add yt-dlp`, `uv.lock` versionado | feito |
 | U-02 | Entrypoint CLI instalável; comando responde a `--help` (texto útil, mesmo sem download) | feito |

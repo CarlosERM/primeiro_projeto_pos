@@ -1,10 +1,12 @@
 # posgrad — áudio de vídeos YouTube (CLI)
 
-Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL do YouTube, com dependências geridas por **[uv](https://docs.astral.sh/uv/)** e motor **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**. O comando **`yt-audio-dl`** grava no **diretório atual**, salvo se passares **`-o` / `--output DIR`** (ver `--help`).
+Repositório de trabalho; o pacote instalável chama-se **`yt-audio-dl`** (comando no terminal: `yt-audio-dl`, código em `src/yt_audio_dl/`).
+
+Ferramenta de linha de comandos para descarregar **áudio** a partir de um URL do YouTube, com dependências geridas por **[uv](https://docs.astral.sh/uv/)** e motor **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**. O comando grava no **diretório atual**, salvo **`-o` / `--output DIR`** (ver `--help`).
 
 ## Documentação
 
-Índice e planeamento: **[docs/README.md](docs/README.md)** (MVP, backlog, decisões com IA, arquitetura).
+Índice e planejamento: **[docs/README.md](docs/README.md)** (MVP, backlog, decisões com IA, arquitetura).
 
 ## Pré-requisitos
 
@@ -19,6 +21,8 @@ uv sync
 uv run yt-audio-dl --help
 uv run yt-audio-dl --version
 ```
+
+O `uv sync` materializa o ambiente em `.venv` conforme o `uv.lock`. O projeto declara **certifi** em runtime (útil em ambientes com cadeia SSL incompleta) além do **yt-dlp**.
 
 Exemplo com diretório de saída explícito:
 
@@ -36,21 +40,21 @@ Com o ambiente já criado, podes também ativar `.venv` e chamar `yt-audio-dl` n
 |--------|-------------|
 | 0 | Sucesso |
 | 1 | Falha de download, yt-dlp ou outro erro de execução |
-| 2 | URL vazio (após remover espaços nas pontas) |
+| 2 | URL vazio após `strip`, ou falta do argumento obrigatório `url` (mensagem do `argparse` em inglês) |
 
 Detalhes também aparecem no final de `yt-audio-dl --help`.
 
 ## Testes
 
-Com dependências de desenvolvimento (inclui **pytest** via grupo `dev`):
+O **pytest** está no grupo de dependências **`dev`** do `pyproject.toml`.
 
 ```bash
 cd /caminho/para/posgrad
-uv sync
+uv sync --all-groups
 uv run pytest
 ```
 
-A suíte inclui testes de helpers, CLI (`main` com mocks) e `download_best_audio` sem rede.
+Se `pytest` não estiver disponível após `uv sync`, usa `uv sync --group dev` ou `uv sync --all-groups`. A suíte cobre helpers da CLI, `main` (com mocks, sem rede) e `download_best_audio` com `YoutubeDL` mockado.
 
 ## FFmpeg
 

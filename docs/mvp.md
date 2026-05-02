@@ -5,9 +5,10 @@ Objetivo: ferramenta de linha de comandos (CLI) que descarrega **áudio** de um 
 ## Dentro do MVP
 
 - Um único URL de vídeo (não playlist como fluxo principal).
-- Saída em ficheiro de áudio (formato “melhor áudio” disponível sem exigir conversões complexas no primeiro corte, salvo documentação de FFmpeg).
-- CLI local: argumentos, `--help`, códigos de saída úteis em erro.
-- Documentação mínima no repositório (`docs/`, README na raiz quando o backlog o pedir).
+- Saída em arquivo de áudio (formato “melhor áudio” disponível sem exigir conversões complexas no primeiro corte, salvo documentação de FFmpeg).
+- CLI local: argumentos, `--help`, `--version`, `-o`/`--output`, códigos de saída úteis em erro.
+- Documentação no repositório: [README na raiz](../README.md) e pasta **`docs/`** (este índice, MVP, backlog, decisões, arquitetura).
+- Testes automatizados com **pytest** na pasta **`tests/`** (suíte sem rede; mocks para `YoutubeDL` e `main`).
 
 ## Fora do MVP
 
@@ -16,6 +17,7 @@ Objetivo: ferramenta de linha de comandos (CLI) que descarrega **áudio** de um 
 - Fila, agendamento ou daemon.
 - Suporte explícito a múltiplos URLs ou playlists (pode entrar em iterações futuras no backlog).
 - Site de documentação estática (MkDocs, etc.) — Markdown no repo basta para o MVP.
+- CI/CD (GitHub Actions, etc.) — pode ser adicionado depois no [backlog](backlog.md).
 
 ## Responsabilidade legal
 

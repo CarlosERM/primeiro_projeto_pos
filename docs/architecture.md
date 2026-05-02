@@ -4,8 +4,8 @@ Documento alinhado ao código em [`src/yt_audio_dl/`](../src/yt_audio_dl/). O en
 
 ## Módulos
 
-| Ficheiro | Responsabilidade |
-|----------|------------------|
+| Arquivo | Responsabilidade |
+|---------|------------------|
 | [`__init__.py`](../src/yt_audio_dl/__init__.py) | `argparse`: `--version`, `-o`/`--output`, `url`; validação do URL; `_exit_error` / `_normalize_error_detail`; chama `download_best_audio`. |
 | [`download.py`](../src/yt_audio_dl/download.py) | `download_best_audio(url, out_dir)`: resolve `out_dir`, `mkdir`, monta opções `YoutubeDL`, `download([url])`, mapeia exceções e `retcode` para `RuntimeError`. |
 
@@ -68,12 +68,16 @@ sequenceDiagram
 
 `KeyboardInterrupt` e `BrokenPipeError` propagam-se a partir de `download_best_audio` (não são convertidos em `RuntimeError`).
 
+## Testes
+
+A pasta [`tests/`](../tests/) contém a suíte **pytest** (`test_helpers.py`, `test_main_cli.py`, `test_download.py`, `test_smoke.py`). Os testes de CLI invocam `main` diretamente com `sys.argv` alterado e mocks, sem rede. Ver [README na raiz](../README.md#testes).
+
 ## Códigos de saída (`main`)
 
 | Código | Situação |
 |--------|----------|
 | 0 | `download_best_audio` conclui sem `RuntimeError` |
 | 1 | `RuntimeError` após download (yt-dlp, I/O, `retcode != 0`) |
-| 2 | URL vazio após `strip` → `_exit_error(..., code=2)` |
+| 2 | URL vazio após `strip` (`_exit_error`, código 2) ou erro de parse do `argparse` (ex.: falta o argumento `url`; mensagem frequentemente em inglês, código 2 nas versões atuais do CPython) |
 
 `--version` e `--help` tratados pelo `argparse` (saída 0, sem passar por `download_best_audio`).

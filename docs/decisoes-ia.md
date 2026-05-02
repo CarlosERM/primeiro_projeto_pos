@@ -1,10 +1,10 @@
 # Decisões técnicas e prompts (apoio de IA)
 
-Registo curto: **quando** se decidiu algo importante ou se usou um prompt que moldou o trabalho.
+Registro curto: **quando** se decidiu algo importante ou se usou um prompt que moldou o trabalho.
 
 ## Como preencher (template por entrada)
 
-Copia o bloco abaixo para o fim do ficheiro e preenche.
+Copia o bloco abaixo para o fim do arquivo e preenche.
 
 ```markdown
 ### YYYY-MM-DD — título curto
@@ -21,7 +21,7 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 
 ### 2026-05-02 — Plano inicial do projeto
 
-- **Contexto / prompt (resumo):** CLI Python com uv; download de áudio YouTube; docs com MVP, backlog por iterações, registo IA, Mermaid; entrega incremental guiada pelo backlog.
+- **Contexto / prompt (resumo):** CLI Python com uv; download de áudio YouTube; docs com MVP, backlog por iterações, registro IA, Mermaid; entrega incremental guiada pelo backlog.
 - **Decisão:** Motor de download via biblioteca **yt-dlp**; CLI com **argparse**; empacotamento com **uv** (`--package`, script entrypoint); documentação em Markdown em `docs/`; primeiro passo só documentação (esta fatia).
 - **Alternativas consideradas:** Typer/Click (mais deps); invocar binário `yt-dlp` em subprocesso em vez de API Python; MkDocs para docs (adiado — fora do MVP).
 - **Impacto:** Menos dependências; lockfile `uv.lock` fixa versões; backlog torna-se a referência para o que implementar a seguir.
@@ -45,7 +45,7 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 - **Contexto / prompt (resumo):** Implementar C-02 do backlog.
 - **Decisão:** Módulo **`download.py`** com `download_best_audio(url, out_dir)` usando `YoutubeDL` com `format` **`bestaudio/best`**, **`noplaylist`**, **`outtmpl`** `%(title)s [%(id)s].%(ext)s` em `out_dir`; em C-02 `main` usava **`Path.cwd()`** como destino (substituído por **`args.output`** em C-03). Erros do yt-dlp viram **`RuntimeError`** e saída **1** com prefixo `yt-audio-dl:` em stderr.
 - **Alternativas consideradas:** `ba/b` em vez de `bestaudio/best` (equivalente na prática; mantém-se o estilo da documentação yt-dlp); pós-processar sempre para MP3 (exige FFmpeg — adiado).
-- **Impacto:** Download funcional onde SSL/certificados do Python estiverem corretos; nome de ficheiro legível e estável com id do vídeo.
+- **Impacto:** Download funcional onde SSL/certificados do Python estiverem corretos; nome de arquivo legível e estável com id do vídeo.
 
 ### 2026-05-02 — C-03 (`-o` / `--output`)
 
@@ -64,9 +64,9 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 ### 2026-05-02 — A-01 (`architecture.md` final)
 
 - **Contexto / prompt (resumo):** Fechar A-01 do backlog — diagramas alinhados ao código real.
-- **Decisão:** `architecture.md` deixa de ser “stub”: tabela de módulos com links para `__init__.py` e `download.py`, dependências (yt-dlp, FFmpeg), **flowchart TB** por ficheiro/função, **sequenceDiagram** com ramos URL vazio / sucesso / `RuntimeError`, tabela de códigos de saída + nota sobre `--help`/`--version`.
+- **Decisão:** `architecture.md` deixa de ser “stub”: tabela de módulos com links para `__init__.py` e `download.py`, dependências (yt-dlp, FFmpeg), **flowchart TB** por arquivo/função, **sequenceDiagram** com ramos URL vazio / sucesso / `RuntimeError`, tabela de códigos de saída + nota sobre `--help`/`--version`.
 - **Alternativas consideradas:** Um único diagrama (optou-se por fluxo + sequência para leitura diferente).
-- **Impacto:** Onboarding e revisões técnicas podem usar só este ficheiro como mapa do MVP.
+- **Impacto:** Onboarding e revisões técnicas podem usar só este arquivo como mapa do MVP.
 
 ### 2026-05-02 — DOC-01 (docstrings estilo Google)
 
@@ -85,6 +85,6 @@ Copia o bloco abaixo para o fim do ficheiro e preenche.
 ### 2026-05-02 — T-02 a T-04 (bateria de testes sem rede)
 
 - **Contexto / prompt (resumo):** Pedido para testes unitários que verifiquem caminhos certo e erro.
-- **Decisão:** Ficheiros ``tests/test_helpers.py`` (``_normalize_error_detail``, ``_package_version`` com ``patch``), ``tests/test_main_cli.py`` (``main`` com ``monkeypatch`` de ``sys.argv`` + mock de ``download_best_audio``; ``--help``/``--version``; URL vazio; ``RuntimeError`` → código 1 e stderr normalizado), ``tests/test_download.py`` (``YoutubeDL`` mockado: sucesso, ``DownloadError``, exceção genérica, ``retcode != 0``, ``KeyboardInterrupt``).
+- **Decisão:** Arquivos ``tests/test_helpers.py`` (``_normalize_error_detail``, ``_package_version`` com ``patch``), ``tests/test_main_cli.py`` (``main`` com ``monkeypatch`` de ``sys.argv`` + mock de ``download_best_audio``; ``--help``/``--version``; URL vazio; ``RuntimeError`` → código 1 e stderr normalizado), ``tests/test_download.py`` (``YoutubeDL`` mockado: sucesso, ``DownloadError``, exceção genérica, ``retcode != 0``, ``KeyboardInterrupt``).
 - **Alternativas consideradas:** Só subprocesso para CLI (mais lento; mantém-se invocação directa de ``main``).
 - **Impacto:** ``uv run pytest`` cobre lógica principal sem YouTube nem rede.
