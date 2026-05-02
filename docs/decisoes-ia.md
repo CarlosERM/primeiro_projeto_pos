@@ -88,3 +88,10 @@ Copia o bloco abaixo para o fim do arquivo e preenche.
 - **Decisão:** Arquivos ``tests/test_helpers.py`` (``_normalize_error_detail``, ``_package_version`` com ``patch``), ``tests/test_main_cli.py`` (``main`` com ``monkeypatch`` de ``sys.argv`` + mock de ``download_best_audio``; ``--help``/``--version``; URL vazio; ``RuntimeError`` → código 1 e stderr normalizado), ``tests/test_download.py`` (``YoutubeDL`` mockado: sucesso, ``DownloadError``, exceção genérica, ``retcode != 0``, ``KeyboardInterrupt``).
 - **Alternativas consideradas:** Só subprocesso para CLI (mais lento; mantém-se invocação directa de ``main``).
 - **Impacto:** ``uv run pytest`` cobre lógica principal sem YouTube nem rede.
+
+### 2026-05-02 — Backlog UI Gradio (só áudio)
+
+- **Contexto / prompt (resumo):** Adicionar ao backlog interface Gradio com paridade às opções da CLI; confirmação de que **só áudio** (não vídeo completo).
+- **Decisão:** Linhas **UI-01** a **UI-04**: dependência **Gradio** (grupo ``ui``), app mínima com URL + diretório de saída + download via ``download_best_audio``, versão visível; refactor partilhado se necessário; entrypoint e docs; [mvp.md](mvp.md) atualizado em **Fora do MVP** com referência ao backlog.
+- **Alternativas consideradas:** Streamlit (não escolhido neste registo); download de vídeo completo (rejeitado — mantém-se áudio como a CLI).
+- **Impacto:** Trabalho futuro guiado pelo backlog; CLI permanece o núcleo.

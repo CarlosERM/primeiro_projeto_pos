@@ -21,10 +21,14 @@ Legenda de estado: `planejado` | `em curso` | `feito` | `bloqueado`
 | T-02 | Testes unitários: `_normalize_error_detail`, `_package_version` (com mocks) | feito |
 | T-03 | Testes CLI: `--help` / `--version` (0); URL vazio → 2 + stderr; URL válido com `YoutubeDL` mockado → 0 | feito |
 | T-04 | Testes `download_best_audio` com `YoutubeDL` mockado: sucesso (`retcode` 0); erros (`DownloadError`, exceção, `retcode` ≠ 0) → `RuntimeError` | feito |
+| UI-01 | `uv add gradio` no grupo opcional **`ui`** (ou equivalente); módulo Gradio (ex. `src/yt_audio_dl/gradio_app.py`) simples e funcional: colar **URL**, campo **diretório de saída** (par `-o`/`--output`), botão para descarregar **só áudio** (mesmo `download_best_audio` que a CLI); mensagem sucesso/erro; texto com **versão** do pacote (par `--version`) | planejado |
+| UI-02 | Refatoração mínima se necessário: função partilhada (ex. validar URL + chamar download) usada por `main` e pela UI, sem duplicar lógica | planejado |
+| UI-03 | Entrypoint **`yt-audio-dl-ui`** (ou nome acordado) em `[project.scripts]`; README: `uv sync --group ui`, `uv run …`, notas ToS/FFmpeg | planejado |
+| UI-04 | (Opcional) smoke test ou nota de teste manual; atualizar `docs/architecture.md` com caixa Gradio | planejado |
 
 ## Próxima fatia sugerida
 
-**Backlog de testes do MVP concluído.** Seguintes ideias (CI com `pytest`, playlists, cobertura, etc.): novas linhas nesta tabela ou em [mvp.md](mvp.md).
+**UI-01** — Interface **Gradio** só para **áudio** (paridade com a CLI: URL, diretório de saída, feedback e versão). Depois **UI-02**–**UI-04** conforme necessidade.
 
 ---
 

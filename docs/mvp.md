@@ -12,7 +12,7 @@ Objetivo: ferramenta de linha de comandos (CLI) que descarrega **áudio** de um 
 
 ## Fora do MVP
 
-- Interface gráfica.
+- Interface gráfica / web: **Gradio** para colar URL e descarregar **apenas áudio** (mesmo motor que a CLI); opções alinhadas a URL + `-o` + versão visível — ver backlog **UI-01+**.
 - Gestão de contas / login YouTube.
 - Fila, agendamento ou daemon.
 - Suporte explícito a múltiplos URLs ou playlists (pode entrar em iterações futuras no backlog).
