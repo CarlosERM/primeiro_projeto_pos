@@ -15,11 +15,11 @@ Legenda de estado: `planeado` | `em curso` | `feito` | `bloqueado`
 | C-02 | Integração mínima `YoutubeDL`: download áudio “best” para diretório configurável | feito |
 | C-03 | Opção `-o` / `--output` para diretório de saída + default documentado | feito |
 | C-04 | `--version` + mensagens de erro em stderr + código de saída ≠ 0 em falha | feito |
-| A-01 | Atualizar `architecture.md` com diagrama alinhado ao código real | planejado |
+| A-01 | Atualizar `architecture.md` com diagrama alinhado ao código real | feito |
 
 ## Próxima fatia sugerida
 
-**A-01** — Revisão final de `architecture.md` (diagramas Mermaid alinhados ao código e aos códigos de saída, se fizer sentido).
+**Backlog do MVP concluído.** Próximas melhorias (playlists, formato fixo, testes, CI, etc.) entram como novas linhas aqui ou em [mvp.md](mvp.md) conforme prioridade.
 
 ---
 

@@ -1,30 +1,79 @@
-# Arquitetura (stub)
+# Arquitetura
 
-Este documento **cresce** por iteração. Quando existir código (`src/`, entrypoint, `YoutubeDL`), atualiza o diagrama e o texto para refletir a realidade (ver item **A-01** no [backlog](backlog.md)).
+Documento alinhado ao código em [`src/yt_audio_dl/`](../src/yt_audio_dl/). O entrypoint do comando é **`yt_audio_dl:main`** ([`pyproject.toml`](../pyproject.toml) → `yt-audio-dl`).
 
-## Visão atual
+## Módulos
 
-Pacote **`yt_audio_dl`** (comando `yt-audio-dl`): `argparse` e `main` em `__init__.py`; download em **`download.py`** com `yt_dlp.YoutubeDL` (`format` `bestaudio/best`, `noplaylist`, `outtmpl` com título e id). Diretório de saída: **`--output` / `-o`** (default: **diretório atual** no momento da execução).
+| Ficheiro | Responsabilidade |
+|----------|------------------|
+| [`__init__.py`](../src/yt_audio_dl/__init__.py) | `argparse`: `--version`, `-o`/`--output`, `url`; validação do URL; `_exit_error` / `_normalize_error_detail`; chama `download_best_audio`. |
+| [`download.py`](../src/yt_audio_dl/download.py) | `download_best_audio(url, out_dir)`: resolve `out_dir`, `mkdir`, monta opções `YoutubeDL`, `download([url])`, mapeia exceções e `retcode` para `RuntimeError`. |
 
-## Diagrama (Mermaid)
+## Dependências externas
+
+- **yt-dlp** (`YoutubeDL`): extração e download; formato `bestaudio/best`, `noplaylist`, `outtmpl` com `%(title)s [%(id)s].%(ext)s`.
+- **FFmpeg** (opcional no SO): necessário para alguns fluxos de merge/conversão; ver [README](../README.md).
+
+## Fluxo de componentes
 
 ```mermaid
-flowchart LR
-  user[Utilizador] --> cli[yt_audio_dl_main]
-  cli --> argparse[argparse]
-  cli --> dl[download_best_audio]
-  dl --> ytdlp[YoutubeDL]
-  ytdlp --> fs[Disco]
+flowchart TB
+  subgraph initMod [yt_audio_dl___init__]
+    mainFn[main]
+    parse[_build_parser_e_parse_args]
+    check{URL_apenas_espacos}
+    exitErr[_exit_error_stderr]
+  end
+  subgraph dlMod [yt_audio_dl_download]
+    dlFn[download_best_audio]
+    ytdl[YoutubeDL_download]
+  end
+  fs[filesystem_out_dir]
+  mainFn --> parse
+  parse --> check
+  check -->|sim| exitErr
+  check -->|nao| dlFn
+  dlFn --> ytdl
+  ytdl --> fs
 ```
+
+## Sequência (sucesso vs falha)
+
+```mermaid
+sequenceDiagram
+  participant User as Utilizador
+  participant Main as main
+  participant DL as download_best_audio
+  participant YD as YoutubeDL
+  participant FS as disco
+  User->>Main: argv
+  Main->>Main: parse_args_strip
+  alt URL vazio
+    Main-->>User: stderr_codigo_2
+  else URL valido
+    Main->>DL: url_outDir
+    DL->>DL: resolve_mkdir
+    DL->>YD: download_lista_url
+    YD->>FS: gravar_audio
+    YD-->>DL: retcode
+    alt retcode_neq_0_ou_excecao
+      DL-->>Main: RuntimeError
+      Main-->>User: stderr_codigo_1
+    else sucesso
+      DL-->>Main: return
+      Main-->>User: codigo_0
+    end
+  end
+```
+
+`KeyboardInterrupt` e `BrokenPipeError` propagam-se a partir de `download_best_audio` (não são convertidos em `RuntimeError`).
 
 ## Códigos de saída (`main`)
 
-| Código | Origem |
-|--------|--------|
-| 0 | Download concluído com sucesso |
-| 1 | `RuntimeError` após `download_best_audio` (yt-dlp, I/O, retcode ≠ 0) |
-| 2 | URL vazio após `strip` |
+| Código | Situação |
+|--------|----------|
+| 0 | `download_best_audio` conclui sem `RuntimeError` |
+| 1 | `RuntimeError` após download (yt-dlp, I/O, `retcode != 0`) |
+| 2 | URL vazio após `strip` → `_exit_error(..., code=2)` |
 
-## Notas
-
-- **FFmpeg** pode ser necessário no sistema para certas combinações de formato / pós-processamento (ver README).
+`--version` e `--help` tratados pelo `argparse` (saída 0, sem passar por `download_best_audio`).
